@@ -65,6 +65,7 @@ class Pipeline(QObject):
         self._stop_evt = threading.Event()
         self.last_text = ""
         self.mode = "auto"   # auto | verbatim | formal | casual | bullets (sticky, from the orb menu)
+        self._polish_checked = 0.0
         # per-dictation streaming state
         self._segments: list[str] = []   # committed raw segment texts
         self._seg_end = 0                # sample index where committed audio ends
@@ -132,6 +133,13 @@ class Pipeline(QObject):
                 return
             self._target = target
             self._profile = context.profile_for(target[1], target[2])
+        # Clean-up backend may have been down at startup (Ollama still launching): retry.
+        if not self.polisher.ok and time.time() - self._polish_checked > 30:
+            self._polish_checked = time.time()
+            self.polisher.recheck()
+            if self.polisher.ok:
+                log.info("clean-up backend now available: %s", self.polisher.status)
+                threading.Thread(target=self.polisher.warmup, daemon=True).start()
         sr = self.recorder.sr
         interval = self.cfg["stt"]["partial_interval_ms"] / 1000
         tail_text, tail_decoded_len = "", 0
