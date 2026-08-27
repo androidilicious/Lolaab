@@ -1,0 +1,46 @@
+[project]
+name = "lolaab"
+version = "0.1.0"
+description = "Hold a key, talk, get clean text in any app. Local, real-time dictation for Windows with AI clean-up."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.14"
+keywords = ["dictation", "speech-to-text", "voice typing", "whisper", "parakeet", "ollama", "windows"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Win32 (MS Windows)",
+  "Intended Audience :: End Users/Desktop",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+  "onnx-asr[hub]",
+  # onnxruntime-gpu >= 1.24 needs CUDA 13 (driver >= 580); this pin is the CUDA 12 line.
+  "onnxruntime-gpu>=1.22,<1.24",
+  "nvidia-cuda-runtime-cu12",
+  "nvidia-cublas-cu12",
+  "nvidia-cudnn-cu12",
+  "nvidia-cufft-cu12",
+  "PySide6",
+  "sounddevice",
+  "numpy",
+  "pynput",
+  "pyperclip",
+  "pywin32",
+  "psutil",
+  "httpx",
+  "anthropic",
+  "tomli-w",
+]
+
+[project.scripts]
+lolaab = "lolaab.app:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["lolaab*"]

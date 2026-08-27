@@ -1,0 +1,16 @@
+# local environment
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+
+# user state (the app writes these)
+config.toml
+*.db
+*.log
+
+# test audio / renders
+*.wav
+*.png

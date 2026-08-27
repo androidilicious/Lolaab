@@ -1,0 +1,37 @@
+# Lolaab configuration.
+# On first run this file is copied to config.toml (which is yours and git-ignored).
+# Edit config.toml, then restart Lolaab (tray menu > Quit, run again).
+
+[hotkey]
+# Hold these keys to talk, release to insert. Names: ctrl, ctrl_l, ctrl_r, alt, alt_l, alt_r,
+# shift, win, space, f8, a-z ... A single key such as Right Ctrl makes a good push-to-talk.
+keys = ["ctrl_r"]
+# Also hold this key when you start talking to skip AI clean-up for that dictation (verbatim).
+raw_modifier = "shift"
+
+[audio]
+device = ""            # "" = system default microphone, or part of a device name
+sample_rate = 16000
+preroll_ms = 250       # audio kept from just before the key went down (no clipped first syllable)
+
+[stt]
+model = "nemo-parakeet-tdt-0.6b-v3"   # any onnx-asr model name, e.g. "whisper-base"
+quantization = ""      # "" or "int8"
+providers = ["CUDAExecutionProvider", "DmlExecutionProvider", "CPUExecutionProvider"]
+partial_interval_ms = 600   # how often the live transcript refreshes while you talk
+
+[polish]
+backend = "ollama"     # ollama | claude | none
+ollama_url = "http://localhost:11434"
+ollama_model = "qwen2.5:3b"
+claude_model = "claude-opus-5"   # needs ANTHROPIC_API_KEY (or `ant auth login`)
+min_words = 4          # shorter utterances are inserted verbatim (no clean-up latency)
+timeout_s = 12         # max wait for the clean-up of the final chunk before inserting verbatim
+
+[dictionary]
+# Names and jargon that must be spelled exactly like this (fuzzy-matched against what was heard).
+words = ["Lolaab"]
+
+[ui]
+pill_x = -1            # orb position, screen coordinates; -1 = bottom centre of the primary screen
+pill_y = -1
